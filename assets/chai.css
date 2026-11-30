@@ -45,7 +45,7 @@ body.chai-theme .skill-tab.active{border-color:#fb724f!important}
 @media(max-width:600px){.chai-identity{top:24px;left:20px;width:auto}.chai-identity strong,.chai-identity p{display:none}.chai-identity img{width:92px}.chai-menu>a{flex-direction:column;justify-content:center;gap:8px}.chai-toggle{right:18px;top:18px}}
 @media(prefers-reduced-motion:reduce){.chai-menu[open]{animation:none}}
 .chai-hub[hidden]{display:none!important}
-body.chai-theme :is(#profile,#experience,#campaign,#skills){display:none!important}
+body.chai-theme :is(#profile,#experience,#campaign,#skills){display:block!important;scroll-margin-top:30px}
 body.chai-theme .chai-detail :is(#profile,#experience,#campaign,#skills){display:block!important;min-height:100%;width:100%;max-width:none;margin:0;padding:64px 42px;background:#fff!important;color:#161616!important;--profile-ink:#161616;--profile-muted:#555}
 .chai-hub{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#222;min-height:100svh}
 .chai-hub article{padding:55px 20px;border-right:1px solid #444;overflow:hidden;transition:background .3s}

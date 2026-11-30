@@ -75,7 +75,9 @@
   [hub,menu,finder].forEach(root=>root.addEventListener('click',e=>{
     const link=e.target.closest('a');if(!link||!link.getAttribute('href').startsWith('#'))return;
     if(document.body.dataset.portfolioVersion!=='chai')return;
-    e.preventDefault();close();openSection(link.getAttribute('href'));
+    e.preventDefault();close();
+    const section=document.querySelector(link.getAttribute('href'));
+    if(section)section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   }));
   let index = 0;
   function rotate() {
