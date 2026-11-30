@@ -1,0 +1,24 @@
+/* Official reference: black / white surfaces with the same green across sections. */
+.ilgram-submission-copy[hidden],.ilgram-submission-role[hidden]{display:none!important}
+body[data-portfolio-version="ilgram"] #hero>.hero-copy{position:relative}
+body[data-portfolio-version="ilgram"] .ilgram-submission-role{position:absolute;bottom:calc(100% + 22px);left:0;right:0;margin:0;text-align:center;font-size:clamp(13px,1.2vw,17px);font-weight:600;color:#fff;white-space:nowrap}
+body[data-portfolio-version="ilgram"] .ilgram-submission-copy p{margin:0;word-break:keep-all}
+body[data-portfolio-version="ilgram"] .ilgram-submission-copy .ae-role-title{font-weight:700;letter-spacing:-.035em}
+body[data-portfolio-version="ilgram"] #skills .skills-sidebar .skill-tab img{width:60%!important;height:60%!important;max-width:96px!important;max-height:96px!important}
+@media(max-width:600px){body[data-portfolio-version="ilgram"] #skills .skills-sidebar .skill-tab img{max-width:64px!important;max-height:64px!important}}
+body[data-portfolio-version="ilgram"]{--gx-accent:#5bc980;--identity-accent:#5bc980}
+body[data-portfolio-version="ilgram"] .scroll-progress-bar{background:#5bc980!important;box-shadow:0 2px 12px #5bc98055}
+body[data-portfolio-version="ilgram"] .scroll-indicator{color:#5bc980!important;border-color:#5bc980!important;filter:drop-shadow(0 0 8px #5bc98088)}
+body.goldenax-theme.ilgram-theme .gx-about-track #profile#profile{max-width:none;background:#5bc980;--profile-ink:#101710;--profile-muted:#203c29;padding-block:clamp(64px,7vw,112px)}
+body.goldenax-theme.ilgram-theme #profile#profile>.section-heading{color:#fff!important}
+body.goldenax-theme.ilgram-theme #profile#profile .section-heading .title-outline{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body.goldenax-theme.ilgram-theme #profile .ae-role-intro{max-width:1100px;display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:36px 0 64px;color:#101710}
+body.goldenax-theme.ilgram-theme #profile .ae-role-title{font-size:clamp(24px,2.6vw,38px);line-height:1.45}
+body.goldenax-theme.ilgram-theme #profile .ae-role-intro p:not(.ae-role-title){font-size:18px;line-height:1.85}
+body.goldenax-theme.ilgram-theme #profile .swot-item{background:none!important;border-top:1px solid #203c2966!important}
+body.goldenax-theme.ilgram-theme #profile .swot-item :is(dt,dd,dt b,dd strong){color:#101710!important;-webkit-text-fill-color:#101710!important}
+body.goldenax-theme.ilgram-theme #skills{background:#000!important}
+body.goldenax-theme.ilgram-theme #skills .skill-tab.active{border-color:#5bc980!important}
+body.goldenax-theme.ilgram-theme #skills .title-outline{--chapter-fill-color:#5bc980;--identity-accent:#5bc980}
+body.goldenax-theme.ilgram-theme .ae-role-label{color:#fff}
+@media(max-width:760px){body.goldenax-theme.ilgram-theme #profile .ae-role-intro{grid-template-columns:1fr;gap:16px;margin-bottom:40px}}
