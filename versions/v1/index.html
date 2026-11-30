@@ -5531,6 +5531,7 @@ window.addEventListener('keydown',event=>{
 // VERSION REGISTRY: 콘텐츠는 공유하며 버전별 디자인만 교체합니다.
 // 버전 추가 시 이 목록과 해당 CSS 클래스를 추가하세요.
 const portfolioVersions = {
+  chai:{className:'chai-theme',label:'차이커뮤니케이션'},
   monq:{className:'monq-theme',label:'몽규'},
   normal:{className:'normal-theme',label:'Normal'},
   bat:{className:'bat-theme',label:'BAT'},
@@ -5541,8 +5542,8 @@ const portfolioVersions = {
 const portfolioVersionKey = 'portfolio-visual-version-v1';
 function setPortfolioVersion(name,remember=false){
   if(!Object.hasOwn(portfolioVersions,name)) return false;
-  document.body.classList.remove('monq-theme','adconex-theme','motherbrain-theme','ilgram-theme','normal-theme','bat-theme','innored-theme','gx-red-scene');
-  document.body.classList.toggle('goldenax-theme',!['normal','bat','innored','monq'].includes(name));
+  document.body.classList.remove('chai-theme','monq-theme','adconex-theme','motherbrain-theme','ilgram-theme','normal-theme','bat-theme','innored-theme','gx-red-scene');
+  document.body.classList.toggle('goldenax-theme',!['chai','normal','bat','innored','monq'].includes(name));
   const selected = portfolioVersions[name];
   if(selected.className) document.body.classList.add(selected.className);
   if(name==='bat'||name==='monq') document.body.classList.add('normal-theme');
@@ -6073,7 +6074,7 @@ body[data-portfolio-version] #profile#profile .swot-item strong{display:block;ma
 }
 </style>
 <script defer src="versions/v1/assets/visitor-analytics.js?v=1"></script>
-<script defer src="assets/release-switcher.js?v=3"></script>
+<script defer src="assets/release-switcher.js?v=4"></script>
 <link rel="stylesheet" href="versions/v1/assets/ae-positioning.css?v=2">
 <style id="goldenax-compact-contact">
 body[data-portfolio-version="goldenax"] .contact-panel{box-sizing:border-box;width:min(320px,90vw);padding:52px 24px 28px;right:0;transform:translateX(101%);visibility:hidden;pointer-events:none;overflow-y:auto;transition:transform .35s ease,visibility .35s}
@@ -6083,5 +6084,7 @@ body[data-portfolio-version="goldenax"] .contact-inner p{font-size:14px;line-hei
 </style>
 <link rel="stylesheet" href="versions/v1/assets/ilgram-reference-refresh.css?v=1">
 <script defer src="versions/v1/assets/ae-positioning.js?v=11"></script>
+<link rel="stylesheet" href="assets/chai.css?v=1">
+<script defer src="assets/chai.js?v=1"></script>
 </body>
 </html>

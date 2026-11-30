@@ -6,7 +6,7 @@
   select.id = input.id;
   select.setAttribute('aria-label', '포트폴리오 버전 선택');
   select.style.cssText = 'width:100%;padding:12px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px';
-  const themes = {normal:'노멀',goldenax:'골드넥스',ilgram:'일그램',bat:'BAT',innored:'이노레드',monq:'몽규'};
+  const themes = {normal:'노멀',goldenax:'골드넥스',ilgram:'일그램',bat:'BAT',innored:'이노레드',monq:'몽규',chai:'차이커뮤니케이션'};
   for (const release of ['v1', 'v2']) {
     for (const [theme, label] of Object.entries(themes)) {
       const option = document.createElement('option');
