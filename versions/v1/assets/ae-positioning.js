@@ -31,10 +31,15 @@
   const sync = () => {
     const monq = document.body.dataset.portfolioVersion === 'monq';
     const goldenax = document.body.dataset.portfolioVersion === 'goldenax';
+    const ilgram = document.body.dataset.portfolioVersion === 'ilgram';
     direction.hidden = !goldenax;
     role.textContent = 'Digital Marketing AE · 조현장';
     jobTitles.forEach(({ element, original, english }) => { if (english) element.textContent = monq ? original : english; });
     intro.innerHTML = goldenax ? '<p class="ae-role-title">광고를 운영한 경험으로,<br>어떤 광고를 만들지 제안하는 AE가 되겠습니다.</p><p>소재·카피 기획, 타깃·예산 운영, 광고주 보고를 맡았습니다. 골드넥스에서는 집행 결과를 근거로 메시지와 콘텐츠를 제안하는 일을 맡고 싶습니다.</p>' : defaultIntro;
+    if (ilgram) {
+      role.textContent = 'Brand Marketing AE · 조현장';
+      intro.innerHTML = '<p class="ae-role-title">광고를 운영한 경험으로<br>브랜드 캠페인을 기획하겠습니다.</p><p>미디어믹스 업무와 매체별 리포팅을 거쳐 소재·카피 기획, 타깃·예산 운영, 광고주 보고를 맡았습니다. 일그램에서는 집행 결과를 다음 캠페인의 메시지와 콘텐츠를 제안하는 데 쓰고 싶습니다.</p>';
+    }
     experienceTags.forEach(({ element, original }) => {
       element.innerHTML = original;
       if (!goldenax) return;
