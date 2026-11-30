@@ -23,6 +23,60 @@
   const questions = [['어떤 광고를 운영했나요?','#campaign'],['어떤 경험을 쌓았나요?','#experience'],['어떤 도구를 쓰나요?','#skills'],['강점과 보완점은 무엇인가요?','#profile']];
   finder.innerHTML = '<span class="chai-question-before" aria-hidden="true"></span><a class="chai-question"><span></span><b aria-hidden="true">⌕</b></a><span class="chai-question-after" aria-hidden="true"></span>';
   hero.append(finder);
+  const hub = document.createElement('section');
+  hub.className = 'chai-hub';
+  hub.id = 'chai-overview';
+  const columns = [
+    ['WORK','캠페인 운영','프로젝트별 담당 업무와 운영 결과','#campaign','#83eb48'],
+    ['PRIDE','강점과 보완점','광고 운영과 광고주 보고 경험','#profile','#77e8c2'],
+    ['CAREER','걸어온 흔적','교육부터 미디어플래닝, 캠페인 운영까지','#experience','#a06aff'],
+    ['TOOLS','실무 도구','매체 운영 · 분석 · 소재 기획','#skills','#fa714f'],
+    ['CONTACT','연락하기','조현장 · Digital Marketing AE','mailto:guswkd725@naver.com','#65aff3']
+  ];
+  columns.forEach(([title,label,copy,target,color]) => {
+    const card=document.createElement('article');card.style.setProperty('--column-color',color);
+    const heading=document.createElement('h2');heading.textContent=title;
+    const desc=document.createElement('p');desc.textContent=copy;
+    const link=document.createElement('a');link.href=target;link.textContent=label+' +';
+    card.append(heading,desc,link);
+    if(target==='#campaign'){
+      const source=document.querySelector('#campaign .brand-creative-grid img');
+      if(source){const img=source.cloneNode();img.removeAttribute('id');img.loading='lazy';card.append(img);}
+    }
+    if(target==='#experience'){
+      const p=document.createElement('p');p.textContent='NMG / Media Planner\nGrowth B / Performance Marketer';card.append(p);
+    }
+    if(target==='#skills'){
+      const p=document.createElement('p');p.textContent='Meta Ads\nNaver Ads\nGoogle Ads\nExcel · PowerPoint';card.append(p);
+    }
+    if(target.startsWith('mailto:')){const p=document.createElement('p');p.textContent='guswkd725@naver.com';card.append(p);}
+    hub.append(card);
+  });
+  hero.after(hub);
+  const detail=document.createElement('dialog');detail.className='chai-detail';
+  detail.innerHTML='<aside class="chai-detail-nav"><h2></h2><p></p><button type="button">전체 보기 +</button><img src="assets/chai-logo.png" alt="CHAI"></aside><div class="chai-detail-content"></div><button class="chai-detail-close" aria-label="상세 화면 닫기">×</button>';
+  document.body.append(detail);
+  let relocated, marker;
+  function restore(){
+    if(relocated && marker){marker.replaceWith(relocated);relocated=null;marker=null;}
+  }
+  detail.addEventListener('close',restore);
+  detail.querySelector('.chai-detail-close').onclick=()=>detail.close();
+  detail.querySelector('.chai-detail-nav button').onclick=()=>detail.close();
+  function openSection(target){
+    const column=columns.find(c=>c[3]===target),section=document.querySelector(target);
+    if(!column||!section)return;
+    restore();marker=document.createComment('chai section position');section.before(marker);
+    relocated=section;detail.querySelector('.chai-detail-content').append(section);
+    detail.querySelector('h2').textContent=column[0];detail.querySelector('p').textContent=column[2];
+    detail.style.setProperty('--column-color',column[4]);
+    detail.showModal();detail.querySelector('.chai-detail-content').scrollTop=0;
+  }
+  [hub,menu,finder].forEach(root=>root.addEventListener('click',e=>{
+    const link=e.target.closest('a');if(!link||!link.getAttribute('href').startsWith('#'))return;
+    if(document.body.dataset.portfolioVersion!=='chai')return;
+    e.preventDefault();close();openSection(link.getAttribute('href'));
+  }));
   let index = 0;
   function rotate() {
     const active = finder.querySelector('a'); active.href = questions[index][1]; active.querySelector('span').textContent=questions[index][0];
@@ -34,6 +88,8 @@
   function sync(){
     const on = document.body.dataset.portfolioVersion === 'chai';
     rail.hidden=finder.hidden=toggle.hidden=!on;
+    hub.hidden=!on;
+    if(!on)detail.close();
     if(!on) close();
     clearInterval(timer);
     if(on && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(rotate,3600);

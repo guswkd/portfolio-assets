@@ -44,3 +44,28 @@ body.chai-theme .skill-tab.active{border-color:#fb724f!important}
 @media(max-width:1100px){.chai-identity{top:8vh;width:160px}.chai-identity p{font-size:18px}.chai-finder{top:auto;bottom:65px;right:50%;transform:translateX(50%);width:min(440px,80vw)}.chai-finder>span{display:none}body.chai-theme #hero{padding-bottom:140px}}
 @media(max-width:600px){.chai-identity{top:24px;left:20px;width:auto}.chai-identity strong,.chai-identity p{display:none}.chai-identity img{width:92px}.chai-menu>a{flex-direction:column;justify-content:center;gap:8px}.chai-toggle{right:18px;top:18px}}
 @media(prefers-reduced-motion:reduce){.chai-menu[open]{animation:none}}
+.chai-hub[hidden]{display:none!important}
+body.chai-theme :is(#profile,#experience,#campaign,#skills){display:none!important}
+body.chai-theme .chai-detail :is(#profile,#experience,#campaign,#skills){display:block!important;min-height:100%;width:100%;max-width:none;margin:0;padding:64px 42px;background:#fff!important;color:#161616!important;--profile-ink:#161616;--profile-muted:#555}
+.chai-hub{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#222;min-height:100svh}
+.chai-hub article{padding:55px 20px;border-right:1px solid #444;overflow:hidden;transition:background .3s}
+.chai-hub article:hover{background:#292929}
+.chai-hub h2{font-size:clamp(28px,4.4vw,76px);line-height:1;letter-spacing:-.06em;margin:0 0 36px;color:#fff;white-space:nowrap}
+.chai-hub p{font-size:16px;line-height:1.9;color:#aaa;white-space:pre-line;overflow-wrap:anywhere}
+.chai-hub a{display:block;border-top:1px solid #444;padding-top:38px;margin-top:30px;color:var(--column-color);font-size:clamp(24px,2.8vw,44px);line-height:1.2;font-weight:800;text-decoration:none;word-break:keep-all}
+.chai-hub img{display:block;width:100%;height:180px;object-fit:cover;margin-top:32px}
+.chai-detail{padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:#111;overflow:hidden}
+.chai-detail[open]{display:grid;grid-template-columns:minmax(240px,29vw) 1fr;animation:chai-menu-in .45s ease}
+.chai-detail::backdrop{background:#000c}
+.chai-detail-nav{display:flex;flex-direction:column;align-items:flex-start;background:#222;color:#fff;padding:60px 36px;overflow:auto}
+.chai-detail-nav h2{font-size:clamp(36px,5vw,80px);letter-spacing:-.06em;margin:0 0 24px}
+.chai-detail-nav p{font-size:16px;line-height:1.8;color:#aaa}
+.chai-detail-nav button{font:700 28px/1.5 inherit;color:var(--column-color);background:none;border:0;margin:40px 0;cursor:pointer}
+.chai-detail-nav img{width:110px;height:auto;margin-top:auto}
+.chai-detail-content{overflow:auto;overscroll-behavior:contain}
+.chai-detail-close{position:absolute;right:20px;top:14px;background:#fff;border:0;font:38px Arial;color:#111;cursor:pointer;z-index:5}
+body.chai-theme .chai-detail .section-heading{color:#111!important;font-size:clamp(30px,4vw,58px)}
+body.chai-theme .chai-detail :is(.swot-item,.experience-card,.skill-tab,.skill-content){background:#f6f6f6!important;color:#111!important;border-color:#ddd!important}
+body.chai-theme .chai-detail :is(.swot-item dt,.swot-item dd,.swot-item strong,.ae-role-intro){color:#222!important}
+@media(max-width:800px){.chai-hub{grid-template-columns:1fr 1fr}.chai-hub article{min-height:360px}.chai-hub h2{font-size:42px}.chai-detail[open]{grid-template-columns:1fr}.chai-detail-nav{padding:20px;flex-direction:row;align-items:center;gap:20px}.chai-detail-nav h2{font-size:26px;margin:0}.chai-detail-nav p,.chai-detail-nav img{display:none}.chai-detail-nav button{font-size:16px;margin:0}.chai-detail-content{min-height:0}body.chai-theme .chai-detail :is(#profile,#experience,#campaign,#skills){padding:40px 20px}.chai-detail[open]{grid-template-rows:80px 1fr}}
+@media(max-width:480px){.chai-hub{grid-template-columns:1fr}.chai-hub article{min-height:280px}}

@@ -1,4 +1,5 @@
 /* Official reference: black / white surfaces with the same green across sections. */
+body[data-portfolio-version="ilgram"] #hero .hero-cell.hero-accent{color:#5bc980!important;-webkit-text-fill-color:#5bc980!important}
 .ilgram-submission-copy[hidden],.ilgram-submission-role[hidden]{display:none!important}
 body[data-portfolio-version="ilgram"] #hero>.hero-copy{position:relative}
 body[data-portfolio-version="ilgram"] .ilgram-submission-role{position:absolute;bottom:calc(100% + 22px);left:0;right:0;margin:0;text-align:center;font-size:clamp(13px,1.2vw,17px);font-weight:600;color:#fff;white-space:nowrap}
