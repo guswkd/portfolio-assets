@@ -14,6 +14,18 @@
   home.className='chai-home';home.type='button';home.setAttribute('aria-label','첫 화면으로 올라가기');
   home.innerHTML='<span aria-hidden="true">↑</span>';
   document.body.append(home);
+  const topbar=document.createElement('nav');topbar.className='chai-topbar';topbar.setAttribute('aria-label','차이 화면 이동');
+  topbar.append(home,toggle);document.body.append(topbar);
+  const updateBar=()=>{
+    const overview=hero.getBoundingClientRect().bottom<=87;
+    topbar.classList.toggle('is-overview',overview);
+    if(!overview)topbar.classList.remove('is-visible');
+  };
+  window.addEventListener('scroll',updateBar,{passive:true});
+  window.addEventListener('pointermove',e=>{
+    if(document.body.dataset.portfolioVersion!=='chai')return;
+    topbar.classList.toggle('is-visible',topbar.classList.contains('is-overview')&&e.clientY<=87);
+  },{passive:true});
   home.onclick=()=>{close();if(detail.open)detail.close();hero.scrollIntoView({behavior:'smooth',block:'start'});};
   hero.querySelectorAll('.hero-cell').forEach((cell,i)=>cell.style.setProperty('--chai-letter-delay',(0.7+i*0.13)+'s'));
   const close = () => { menu.close(); toggle.setAttribute('aria-expanded','false'); };
@@ -89,14 +101,27 @@
     hub.append(card);
   });
   hero.after(hub);
-  // At a column boundary, let the wheel return to the page instead of trapping it.
+  let pageTransition=false;
+  function showOverview(){
+    if(pageTransition)return;
+    pageTransition=true;hub.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>pageTransition=false,650);
+  }
+  hero.addEventListener('wheel',e=>{
+    if(document.body.dataset.portfolioVersion!=='chai'||e.deltaY<=0)return;
+    e.preventDefault();showOverview();
+  },{passive:false});
+  hero.querySelector('.scroll-indicator')?.addEventListener('click',()=>{
+    if(document.body.dataset.portfolioVersion==='chai')showOverview();
+  });
+  // Match the original: overview columns scroll independently; the upper arrow returns to the intro.
   hub.addEventListener('wheel',e=>{
     const column=e.target.closest('article');
     if(!column||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
     const atTop=column.scrollTop<=1;
     const atBottom=column.scrollTop+column.clientHeight>=column.scrollHeight-1;
     if((e.deltaY<0&&atTop)||(e.deltaY>0&&atBottom)){
-      e.preventDefault();window.scrollBy({top:e.deltaY,behavior:'instant'});
+      e.preventDefault();
     }
   },{passive:false});
   const detail=document.createElement('dialog');detail.className='chai-detail';
@@ -144,6 +169,7 @@
   }
   function sync(){
     const on = document.body.dataset.portfolioVersion === 'chai';
+    topbar.hidden=!on;updateBar();
     rail.hidden=finder.hidden=toggle.hidden=home.hidden=!on;
     hub.hidden=!on;
     document.body.classList.toggle('chai-columns-ready',on);

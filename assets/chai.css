@@ -2,6 +2,15 @@
 @font-face{font-family:ChaiDisplay;src:url('https://www.artistchai.co.kr/css/font/ChaiHwaljjak-Bold.woff2') format('woff2');font-display:swap}
 body.chai-theme :is(.chai-hub h2,.chai-menu b,.chai-detail-nav h2,.chai-identity strong,#hero .hero-cell){font-family:ChaiDisplay,SUIT,sans-serif!important}
 .chai-home{position:fixed;right:88px;top:28px;z-index:1100;width:44px;height:44px;border:1px solid #ffffff55;background:#212121;color:#fff;font-size:30px;cursor:pointer}
+.chai-topbar[hidden]{display:none!important}
+.chai-topbar{position:fixed;inset:0 0 auto;height:87px;z-index:1100;pointer-events:none;transition:transform .5s cubic-bezier(.22,1,.36,1),background .3s}
+.chai-topbar button{pointer-events:auto}
+.chai-topbar .chai-home{position:absolute;left:50%;right:auto;top:21px;transform:translateX(-50%);border:0;background:transparent}
+.chai-topbar:not(.is-overview) .chai-home{visibility:hidden}
+.chai-topbar.is-overview{background:#000;transform:translateY(-100%)}
+.chai-topbar.is-overview:is(.is-visible,:focus-within){transform:translateY(0)}
+.chai-topbar .chai-toggle{position:absolute;top:21px}
+@media(hover:none){.chai-topbar.is-overview{transform:none;height:64px}.chai-topbar .chai-home,.chai-topbar .chai-toggle{top:10px}}
 body.chai-theme :is(.chai-identity img,.chai-detail-nav img){filter:brightness(0) invert(1)!important}
 body.chai-theme .chai-hub .exp-logo{filter:none!important;opacity:1!important}
 body.chai-theme #hero .hero-copy .hero-cell>span{opacity:0;animation:chai-letter-appear .65s ease both!important;animation-delay:var(--chai-letter-delay,.7s)!important}
