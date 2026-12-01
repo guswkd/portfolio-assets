@@ -116,7 +116,14 @@ body.chai-theme.chai-columns-ready .chai-hub>article{height:100%;min-height:0;ov
 body.chai-theme.chai-columns-ready .chai-hub>article:focus-visible{outline:2px solid var(--column-color);outline-offset:-3px}
 body.chai-theme.chai-columns-ready :is(#profile,#experience,#campaign,#skills){display:none!important}
 body.chai-theme.chai-columns-ready .chai-detail :is(#profile,#experience,#campaign,#skills){display:block!important}
-body.chai-theme.chai-columns-ready :is(.gx-about-window,.gx-about-track){display:contents!important}
+body.chai-theme.chai-columns-ready .gx-about-track{display:contents!important}
+body.chai-theme .gx-about-window{display:none!important}
+body.chai-theme .chai-detail-content{overflow-x:hidden;min-width:0}
+body.chai-theme .chai-detail-content>section{box-sizing:border-box;min-width:0;max-width:100%!important}
+body.chai-theme .chai-detail #profile .profile-layout{opacity:1!important;transform:none!important;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+body.chai-theme .chai-detail #profile .swot-grid{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.chai-theme .chai-detail #profile .swot-plane{display:none}
+@media(max-width:700px){body.chai-theme .chai-detail #profile .swot-grid{grid-template-columns:minmax(0,1fr)}}
 body.chai-theme .chai-detail[open]{grid-template-columns:370px minmax(0,1fr)}
 body.chai-theme .chai-detail-nav{animation:chai-rail-enter .5s ease}
 body.chai-theme .chai-detail-content{animation:chai-content-enter .5s ease;min-width:0}
