@@ -1,4 +1,6 @@
 .chai-identity[hidden],.chai-finder[hidden],.chai-toggle[hidden]{display:none!important}
+body.chai-theme>.background{display:none!important}
+body.chai-theme .chai-hub{position:relative;z-index:2}
 body.chai-theme{--identity-accent:#ef423f;--text:#fff;--text-muted:#aaa;background:#101010!important;color:#fff!important}
 body.chai-theme .site-header,body.chai-theme .contact-toggle,body.chai-theme .monq-header,body.chai-theme .ae-role-label{display:none!important}
 body.chai-theme #hero{position:relative;isolation:isolate;min-height:100svh;background:#101010!important;overflow:hidden}
