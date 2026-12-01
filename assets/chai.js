@@ -69,7 +69,15 @@
       const title=document.createElement('h3');
       title.textContent=heading?.textContent.trim()||source.getAttribute('aria-label')||source.textContent.trim();
       const img=source.querySelector('img');
-      if(img){const copy=img.cloneNode();copy.removeAttribute('id');copy.removeAttribute('style');copy.loading='lazy';entry.append(copy);}
+      if(img){
+        const copy=img.cloneNode();copy.removeAttribute('id');copy.removeAttribute('style');copy.loading='lazy';
+        if(target==='#experience' && img.dataset.darkSrc){
+          copy.src=img.dataset.darkSrc.split('/').pop();
+          copy.classList.remove('theme-swap-logo');
+          copy.removeAttribute('data-dark-src');copy.removeAttribute('data-light-src');
+        }
+        entry.append(copy);
+      }
       entry.append(title);
       const description=source.querySelector('.campaign-role-copy,.exp-role,dd');
       if(description){const p=document.createElement('p');p.textContent=description.textContent.trim();entry.append(p);}
