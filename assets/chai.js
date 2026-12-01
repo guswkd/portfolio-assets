@@ -50,6 +50,27 @@
       const p=document.createElement('p');p.textContent='Meta Ads\nNaver Ads\nGoogle Ads\nExcel · PowerPoint';card.append(p);
     }
     if(target.startsWith('mailto:')){const p=document.createElement('p');p.textContent='guswkd725@naver.com';card.append(p);}
+    const sources=target==='#campaign'?document.querySelectorAll('#campaign .project-card'):
+      target==='#profile'?document.querySelectorAll('#profile .swot-item'):
+      target==='#experience'?document.querySelectorAll('#experience .experience-card'):
+      target==='#skills'?document.querySelectorAll('#skills .skill-tab'):[];
+    sources.forEach((source,i)=>{
+      const entry=document.createElement('a');entry.className='chai-column-entry';
+      if(!source.id)source.id='chai-'+target.slice(1)+'-'+i;
+      entry.href='#'+source.id;
+      const heading=source.querySelector('.project-title,.exp-org,strong');
+      const title=document.createElement('h3');
+      title.textContent=heading?.textContent.trim()||source.getAttribute('aria-label')||source.textContent.trim();
+      const img=source.querySelector('img');
+      if(img){const copy=img.cloneNode();copy.removeAttribute('id');copy.removeAttribute('style');copy.loading='lazy';entry.append(copy);}
+      entry.append(title);
+      const description=source.querySelector('.campaign-role-copy,.exp-role,dd');
+      if(description){const p=document.createElement('p');p.textContent=description.textContent.trim();entry.append(p);}
+      card.append(entry);
+    });
+    if(target.startsWith('mailto:')){
+      const tel=document.createElement('a');tel.className='chai-column-entry';tel.href='tel:01071682504';tel.textContent='010-7168-2504';card.append(tel);
+    }
     hub.append(card);
   });
   hero.after(hub);

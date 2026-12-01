@@ -69,3 +69,17 @@ body.chai-theme .chai-detail :is(.swot-item,.experience-card,.skill-tab,.skill-c
 body.chai-theme .chai-detail :is(.swot-item dt,.swot-item dd,.swot-item strong,.ae-role-intro){color:#222!important}
 @media(max-width:800px){.chai-hub{grid-template-columns:1fr 1fr}.chai-hub article{min-height:360px}.chai-hub h2{font-size:42px}.chai-detail[open]{grid-template-columns:1fr}.chai-detail-nav{padding:20px;flex-direction:row;align-items:center;gap:20px}.chai-detail-nav h2{font-size:26px;margin:0}.chai-detail-nav p,.chai-detail-nav img{display:none}.chai-detail-nav button{font-size:16px;margin:0}.chai-detail-content{min-height:0}body.chai-theme .chai-detail :is(#profile,#experience,#campaign,#skills){padding:40px 20px}.chai-detail[open]{grid-template-rows:80px 1fr}}
 @media(max-width:480px){.chai-hub{grid-template-columns:1fr}.chai-hub article{min-height:280px}}
+/* Each column contains real portfolio entries, not only a section shortcut. */
+.chai-hub article{padding:55px 20px 60px}
+.chai-hub article>a.chai-column-entry{display:block;margin-top:32px;padding-top:28px;border-top:1px solid #414141;font-size:18px;line-height:1.6;font-weight:400;color:#eee}
+.chai-column-entry h3{margin:18px 0 10px;font-size:24px;line-height:1.3;color:var(--column-color)}
+.chai-column-entry p{margin:0;font-size:16px;line-height:1.8;color:#aaa}
+.chai-hub .chai-column-entry img{margin:0;height:auto;max-height:220px;object-fit:contain;object-position:left}
+.chai-hub article:nth-child(4) .chai-column-entry img{width:64px;height:64px}
+/* Floating words have their own bottom strip; they cannot cover the three hero zones. */
+body.chai-theme #hero .keyword-cloud{inset:auto 3vw 18px!important;height:110px!important;overflow:hidden!important;contain:paint;pointer-events:none;z-index:1!important}
+body.chai-theme #hero .talent-keyword{max-width:180px;white-space:nowrap}
+body.chai-theme #hero .hero-copy{z-index:3}
+body.chai-theme #hero .chai-finder{z-index:4}
+@media(max-width:1100px){body.chai-theme #hero .keyword-cloud{bottom:140px!important;height:75px!important}.chai-finder{bottom:45px}}
+@media(max-width:600px){body.chai-theme #hero .keyword-cloud{top:80px!important;bottom:auto!important;height:75px!important}body.chai-theme #hero{padding-top:160px!important}}
