@@ -33,6 +33,12 @@ body.chai-theme .talent-keyword{color:#bbb!important}
 .chai-question{display:flex;align-items:center;justify-content:space-between;border-radius:32px;background:white;color:black!important;text-decoration:none;overflow:hidden;font-size:clamp(15px,1.4vw,21px)}
 .chai-question span{padding:15px 20px}
 .chai-question b{background:#000;color:white;padding:12px 18px;font-size:28px;font-weight:400}
+.chai-finder{overflow:hidden;padding-block:8px}
+.chai-finder>span,.chai-question span{transition:transform .35s ease,opacity .35s ease}
+.chai-question-exit>span,.chai-question-exit .chai-question span{transform:translateY(-18px);opacity:0}
+.chai-question-enter>span,.chai-question-enter .chai-question span{transform:translateY(18px);opacity:0;transition:none}
+body.chai-theme{overflow-y:auto}
+body.chai-theme.chai-columns-ready .chai-hub>article{overscroll-behavior-y:auto;touch-action:pan-y}
 .chai-menu{width:100vw;max-width:none;height:100dvh;max-height:none;padding:70px 5vw 40px;border:0;background-color:#080808;background-image:radial-gradient(#ffffff0c 1px,transparent 1px);background-size:6px 6px;color:white}
 .chai-menu[open]{display:flex;flex-direction:column;animation:chai-menu-in .35s ease}
 .chai-menu::backdrop{background:#000}

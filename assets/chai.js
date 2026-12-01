@@ -81,6 +81,16 @@
     hub.append(card);
   });
   hero.after(hub);
+  // At a column boundary, let the wheel return to the page instead of trapping it.
+  hub.addEventListener('wheel',e=>{
+    const column=e.target.closest('article');
+    if(!column||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    const atTop=column.scrollTop<=1;
+    const atBottom=column.scrollTop+column.clientHeight>=column.scrollHeight-1;
+    if((e.deltaY<0&&atTop)||(e.deltaY>0&&atBottom)){
+      e.preventDefault();window.scrollBy({top:e.deltaY,behavior:'instant'});
+    }
+  },{passive:false});
   const detail=document.createElement('dialog');detail.className='chai-detail';
   detail.innerHTML='<aside class="chai-detail-nav"><h2></h2><p></p><button type="button">전체 보기 +</button><img src="assets/chai-logo.png" alt="CHAI"></aside><div class="chai-detail-content"></div><button class="chai-detail-close" aria-label="상세 화면 닫기">×</button>';
   document.body.append(detail);
@@ -116,7 +126,14 @@
     index=(index+1)%4;
   }
   rotate();
-  let timer;
+  let timer, transitionTimer;
+  function rotateSmooth(){
+    finder.classList.add('chai-question-exit');
+    transitionTimer=setTimeout(()=>{
+      rotate();finder.classList.remove('chai-question-exit');finder.classList.add('chai-question-enter');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>finder.classList.remove('chai-question-enter')));
+    },350);
+  }
   function sync(){
     const on = document.body.dataset.portfolioVersion === 'chai';
     rail.hidden=finder.hidden=toggle.hidden=home.hidden=!on;
@@ -125,7 +142,8 @@
     if(!on)detail.close();
     if(!on) close();
     clearInterval(timer);
-    if(on && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(rotate,3600);
+    clearTimeout(transitionTimer);finder.classList.remove('chai-question-exit','chai-question-enter');
+    if(on && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(rotateSmooth,3600);
   }
   window.addEventListener('portfolio-version-change',sync); sync();
 })();
