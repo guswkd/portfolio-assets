@@ -3,7 +3,7 @@
 body.chai-theme :is(.chai-hub h2,.chai-menu b,.chai-detail-nav h2,.chai-identity strong,#hero .hero-cell){font-family:ChaiDisplay,SUIT,sans-serif!important}
 .chai-home{position:fixed;right:88px;top:28px;z-index:1100;width:44px;height:44px;border:1px solid #ffffff55;background:#212121;color:#fff;font-size:30px;cursor:pointer}
 body.chai-theme :is(.chai-identity img,.chai-detail-nav img,.chai-hub .exp-logo){filter:brightness(0) invert(1)!important}
-body.chai-theme #hero .hero-copy .hero-cell>span{opacity:0!important;animation:chai-letter-appear .65s ease both!important;animation-delay:var(--chai-letter-delay,.7s)!important}
+body.chai-theme #hero .hero-copy .hero-cell>span{opacity:0;animation:chai-letter-appear .65s ease both!important;animation-delay:var(--chai-letter-delay,.7s)!important}
 @keyframes chai-letter-appear{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 body.chai-theme .chai-detail :is(.project-card,.experience-card,.swot-item){opacity:1!important;transform:none!important}
 @media(max-width:600px){.chai-home{right:72px;top:18px}}
