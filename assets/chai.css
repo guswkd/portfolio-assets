@@ -83,3 +83,18 @@ body.chai-theme #hero .hero-copy{z-index:3}
 body.chai-theme #hero .chai-finder{z-index:4}
 @media(max-width:1100px){body.chai-theme #hero .keyword-cloud{bottom:140px!important;height:75px!important}.chai-finder{bottom:45px}}
 @media(max-width:600px){body.chai-theme #hero .keyword-cloud{top:80px!important;bottom:auto!important;height:75px!important}body.chai-theme #hero{padding-top:160px!important}}
+/* Reference architecture: five equal viewport-height columns, independently scrollable. */
+body.chai-theme.chai-columns-ready .chai-hub{height:100dvh;min-height:0;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden}
+body.chai-theme.chai-columns-ready .chai-hub>article{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#555 #212121;background:#212121}
+body.chai-theme.chai-columns-ready .chai-hub>article:focus-visible{outline:2px solid var(--column-color);outline-offset:-3px}
+body.chai-theme.chai-columns-ready :is(#profile,#experience,#campaign,#skills){display:none!important}
+body.chai-theme.chai-columns-ready .chai-detail :is(#profile,#experience,#campaign,#skills){display:block!important}
+body.chai-theme.chai-columns-ready :is(.gx-about-window,.gx-about-track){display:contents!important}
+body.chai-theme .chai-detail[open]{grid-template-columns:370px minmax(0,1fr)}
+body.chai-theme .chai-detail-nav{animation:chai-rail-enter .5s ease}
+body.chai-theme .chai-detail-content{animation:chai-content-enter .5s ease;min-width:0}
+@keyframes chai-rail-enter{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes chai-content-enter{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@media(max-width:1000px){body.chai-theme .chai-detail[open]{grid-template-columns:260px minmax(0,1fr)}.chai-hub h2{font-size:38px}}
+@media(max-width:700px){body.chai-theme.chai-columns-ready .chai-hub{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}body.chai-theme.chai-columns-ready .chai-hub>article{flex:0 0 85vw;scroll-snap-align:start}body.chai-theme .chai-detail[open]{grid-template-columns:1fr;grid-template-rows:80px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){body.chai-theme :is(.chai-detail-nav,.chai-detail-content){animation:none}}

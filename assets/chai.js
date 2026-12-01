@@ -35,6 +35,7 @@
   ];
   columns.forEach(([title,label,copy,target,color]) => {
     const card=document.createElement('article');card.style.setProperty('--column-color',color);
+    card.tabIndex=0;card.setAttribute('aria-label',title+' 독립 스크롤 영역');
     const heading=document.createElement('h2');heading.textContent=title;
     const desc=document.createElement('p');desc.textContent=copy;
     const link=document.createElement('a');link.href=target;link.textContent=label+' +';
@@ -85,20 +86,22 @@
   detail.querySelector('.chai-detail-close').onclick=()=>detail.close();
   detail.querySelector('.chai-detail-nav button').onclick=()=>detail.close();
   function openSection(target){
-    const column=columns.find(c=>c[3]===target),section=document.querySelector(target);
+    const selected=document.querySelector(target);
+    const section=selected?.closest('#campaign,#profile,#experience,#skills');
+    const column=columns.find(c=>c[3]==='#'+section?.id);
     if(!column||!section)return;
     restore();marker=document.createComment('chai section position');section.before(marker);
     relocated=section;detail.querySelector('.chai-detail-content').append(section);
     detail.querySelector('h2').textContent=column[0];detail.querySelector('p').textContent=column[2];
     detail.style.setProperty('--column-color',column[4]);
     detail.showModal();detail.querySelector('.chai-detail-content').scrollTop=0;
+    if(selected!==section)selected.scrollIntoView({block:'start'});
   }
   [hub,menu,finder].forEach(root=>root.addEventListener('click',e=>{
     const link=e.target.closest('a');if(!link||!link.getAttribute('href').startsWith('#'))return;
     if(document.body.dataset.portfolioVersion!=='chai')return;
     e.preventDefault();close();
-    const section=document.querySelector(link.getAttribute('href'));
-    if(section)section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    openSection(link.getAttribute('href'));
   }));
   let index = 0;
   function rotate() {
@@ -112,6 +115,7 @@
     const on = document.body.dataset.portfolioVersion === 'chai';
     rail.hidden=finder.hidden=toggle.hidden=!on;
     hub.hidden=!on;
+    document.body.classList.toggle('chai-columns-ready',on);
     if(!on)detail.close();
     if(!on) close();
     clearInterval(timer);
