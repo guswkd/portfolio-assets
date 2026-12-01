@@ -10,6 +10,12 @@
   toggle.className = 'chai-toggle'; toggle.setAttribute('aria-label','메뉴 열기'); toggle.setAttribute('aria-expanded','false');
   toggle.innerHTML = '<i></i><i></i><i></i>';
   document.body.append(toggle);
+  const home = document.createElement('button');
+  home.className='chai-home';home.type='button';home.setAttribute('aria-label','첫 화면으로 올라가기');
+  home.innerHTML='<span aria-hidden="true">↑</span>';
+  document.body.append(home);
+  home.onclick=()=>{close();if(detail.open)detail.close();hero.scrollIntoView({behavior:'smooth',block:'start'});};
+  hero.querySelectorAll('.hero-cell').forEach((cell,i)=>cell.style.setProperty('--chai-letter-delay',(0.7+i*0.13)+'s'));
   const close = () => { menu.close(); toggle.setAttribute('aria-expanded','false'); };
   toggle.onclick = () => { menu.showModal(); toggle.setAttribute('aria-expanded','true'); };
   menu.querySelector('button').onclick = close;
@@ -113,7 +119,7 @@
   let timer;
   function sync(){
     const on = document.body.dataset.portfolioVersion === 'chai';
-    rail.hidden=finder.hidden=toggle.hidden=!on;
+    rail.hidden=finder.hidden=toggle.hidden=home.hidden=!on;
     hub.hidden=!on;
     document.body.classList.toggle('chai-columns-ready',on);
     if(!on)detail.close();
