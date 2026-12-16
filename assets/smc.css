@@ -12,7 +12,6 @@ body.smc-theme #hero .hero-cell:nth-child(n+7) span{animation-delay:.9s}
 @keyframes smc-in{from{opacity:0;transform:translateY(20%)}to{opacity:1;transform:none}}
 body.smc-theme #hero .talent-keyword{color:#aaa!important}
 body.smc-theme #hero .scroll-indicator{color:white!important;--identity-accent:white!important;filter:drop-shadow(0 0 10px #fff8)}
-body.smc-theme #profile#profile .swot-item dt b{font-size:42px;color:currentColor}
 body.smc-theme .scroll-progress-bar{background:#888!important;box-shadow:0 0 8px #888}
 @media(max-width:760px){body.smc-theme .smc-brand{left:18px;top:18px;font-size:19px}.smc-brand img{width:27px}}
 html:has(body.smc-theme),body.smc-theme{overflow-x:clip!important;background:white!important}
@@ -32,7 +31,6 @@ body.smc-theme #hero .hero-copy .hero-cell:nth-child(n+7) span{animation-delay:.
 body.smc-theme #hero .scroll-indicator{position:absolute!important;inset:auto auto 5% 50%!important;display:flex!important;opacity:1!important;transform:translateX(-50%)!important}
 body.smc-theme #hero .scroll-indicator svg{stroke:white!important;display:block;width:32px;height:32px}
 body.smc-theme :is(#profile,#experience,#campaign,#skills){background:white!important;color:#111;scroll-margin-top:72px}
-body.smc-theme #profile#profile .swot-item dt b{font-size:40px!important}
 @media(max-width:760px){body.smc-theme .site-header{height:60px}}
 body.smc-theme .site-header{display:block!important;z-index:1001!important}
 body.smc-theme .site-header .header-menu-toggle{visibility:visible!important;opacity:1!important;pointer-events:auto!important;inset:50% 3vw auto auto!important;transform:translateY(-50%)!important}
@@ -45,3 +43,10 @@ body.smc-theme .site-header{transition:transform .25s ease}
 body.smc-theme.smc-scrolling:not(.header-menu-open) .site-header:not(:focus-within){transform:translateY(-105%)}
 body.smc-theme #hero .hero-copy .hero-cell span{animation-fill-mode:both!important}
 body.smc-theme #hero .hero-copy .hero-cell.hero-accent{border-color:#1113!important}
+.smc-work,body.smc-theme #profile#profile > :not(.smc-work){display:none!important}
+body.smc-theme #profile#profile > .smc-work{display:block!important;width:100%;grid-column:1/-1;word-break:keep-all}
+.smc-work h2{font-size:clamp(30px,4.6vw,76px);letter-spacing:-.055em;line-height:1.17;margin:0 0 1em}
+.smc-work article{display:grid;grid-template-columns:42% 1fr;gap:5%;padding:clamp(22px,2.4vw,40px) 0;border-top:1px solid #aaa}
+.smc-work h3{font-size:clamp(19px,1.8vw,30px);letter-spacing:-.04em;margin:0;line-height:1.4}
+.smc-work p{font-size:clamp(16px,1.35vw,21px);line-height:1.75;color:#444;margin:0}
+@media(max-width:760px){.smc-work article{grid-template-columns:1fr;gap:12px}}
