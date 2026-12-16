@@ -4421,13 +4421,14 @@ body.bat-theme .bat-logo{display:block;width:clamp(36px,4vw,49px);height:auto;co
 body.bat-theme.light-mode .site-header .portfolio-nav a{display:inline-flex;opacity:1;max-width:none;min-height:44px;padding:0 2px;color:#fff;font-size:clamp(15px,1.4vw,20px)}
 body.bat-theme .header-menu-toggle,body.bat-theme .header-contact-button{display:none}
 body.bat-theme :is(.experience-card,.skill-tab,.skill-detail){border-radius:2px}
-</style><link rel="stylesheet" href="assets/ilgram.css?v=shared-grid-2"><link rel="stylesheet" href="assets/innored-interiors.css?v=3"></head>
+</style><link rel="stylesheet" href="assets/ilgram.css?v=shared-grid-2"><link rel="stylesheet" href="assets/innored-interiors.css?v=3"><link rel="stylesheet" href="assets/smc.css?v=1"></head>
 
 <body class="goldenax-theme">
 
 <div class="background"></div>
 <div class="scroll-progress-bar"></div>
 <header class="site-header">
+<a class="smc-brand" href="#hero" aria-label="The SMC 첫 화면"><img src="assets/smc.svg" alt="">The SMC</a>
 <a class="ir-brand" href="#hero" aria-label="이노레드 버전 첫 화면"><img src="assets/logos/innored.svg" alt="INNORED" width="150" height="26"></a>
 <button class="ir-contact" type="button" aria-label="조현장에게 연락하기">Work with me</button>
 <button class="header-menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="portfolio-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
@@ -5531,6 +5532,7 @@ window.addEventListener('keydown',event=>{
 // 버전 추가 시 이 목록과 해당 CSS 클래스를 추가하세요.
 const portfolioVersions = {
   monq:{className:'monq-theme',label:'몽규'},
+  smc:{className:'smc-theme',label:'The SMC'},
   normal:{className:'normal-theme',label:'Normal'},
   bat:{className:'bat-theme',label:'BAT'},
   innored:{className:'innored-theme',label:'이노레드'},
@@ -5540,11 +5542,11 @@ const portfolioVersions = {
 const portfolioVersionKey = 'portfolio-visual-version-v1';
 function setPortfolioVersion(name,remember=false){
   if(!Object.hasOwn(portfolioVersions,name)) return false;
-  document.body.classList.remove('chai-theme','monq-theme','adconex-theme','motherbrain-theme','ilgram-theme','normal-theme','bat-theme','innored-theme','gx-red-scene');
-  document.body.classList.toggle('goldenax-theme',!['chai','normal','bat','innored','monq'].includes(name));
+  document.body.classList.remove('smc-theme','chai-theme','monq-theme','adconex-theme','motherbrain-theme','ilgram-theme','normal-theme','bat-theme','innored-theme','gx-red-scene');
+  document.body.classList.toggle('goldenax-theme',!['smc','chai','normal','bat','innored','monq'].includes(name));
   const selected = portfolioVersions[name];
   if(selected.className) document.body.classList.add(selected.className);
-  if(name==='bat'||name==='monq') document.body.classList.add('normal-theme');
+  if(name==='smc'||name==='bat'||name==='monq') document.body.classList.add('normal-theme');
   document.body.dataset.portfolioVersion = name;
   syncThemeControl();
   if(remember){
@@ -6071,8 +6073,8 @@ body[data-portfolio-version] #profile#profile .swot-item strong{display:block;ma
  body[data-portfolio-version] #profile#profile .swot-item dd{font-size:15px}
 }
 </style>
-<script defer src="assets/visitor-analytics.js?v=2"></script>
-<script defer src="assets/release-switcher.js?v=5"></script>
+<script defer src="assets/visitor-analytics.js?v=smc1"></script>
+<script defer src="assets/release-switcher.js?v=6"></script>
 <link rel="stylesheet" href="assets/ilgram-reference-refresh.css?v=hero-bright-3">
 <script defer src="assets/ilgram-submission.js?v=1"></script>
 </body>

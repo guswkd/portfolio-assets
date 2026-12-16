@@ -1,0 +1,47 @@
+.smc-brand{display:none}
+body.smc-theme{--identity-accent:#111!important;--gx-accent:#111;--gx-text:#111;--gx-muted:#555;--profile-muted:#555}
+body.smc-theme .smc-brand{display:flex;position:fixed;left:3vw;top:22px;align-items:center;gap:10px;font:700 23px Arial,sans-serif;letter-spacing:-1.4px;color:white;text-decoration:none;z-index:120;pointer-events:auto;mix-blend-mode:difference}
+.smc-brand img{width:34px;filter:invert(1)}
+body.smc-theme #hero{isolation:isolate;background:#111!important;--identity-accent:white!important;--hero-accent-color:white}
+body.smc-theme #hero .version-motion-layer{display:none!important}
+body.smc-theme #hero .hero-cell{border-color:#ffffff50!important;color:white!important;-webkit-text-stroke:0!important}
+body.smc-theme #hero .hero-cell.hero-accent{background:white!important;color:#111!important}
+body.smc-theme #hero .hero-cell span{color:inherit!important;-webkit-text-fill-color:currentColor!important;animation:smc-in .65s .3s both}
+body.smc-theme #hero .hero-cell:nth-child(n+4) span{animation-delay:.6s}
+body.smc-theme #hero .hero-cell:nth-child(n+7) span{animation-delay:.9s}
+@keyframes smc-in{from{opacity:0;transform:translateY(20%)}to{opacity:1;transform:none}}
+body.smc-theme #hero .talent-keyword{color:#aaa!important}
+body.smc-theme #hero .scroll-indicator{color:white!important;--identity-accent:white!important;filter:drop-shadow(0 0 10px #fff8)}
+body.smc-theme #profile#profile .swot-item dt b{font-size:42px;color:currentColor}
+body.smc-theme .scroll-progress-bar{background:#888!important;box-shadow:0 0 8px #888}
+@media(max-width:760px){body.smc-theme .smc-brand{left:18px;top:18px;font-size:19px}.smc-brand img{width:27px}}
+html:has(body.smc-theme),body.smc-theme{overflow-x:clip!important;background:white!important}
+body.smc-theme .background,body.smc-theme .contact-toggle{display:none!important}
+body.smc-theme .site-header{position:fixed!important;inset:0 0 auto!important;width:100%;height:72px;background:#111;z-index:100;pointer-events:auto}
+body.smc-theme .site-header .smc-brand{position:absolute;top:50%;transform:translateY(-50%);mix-blend-mode:normal}
+body.smc-theme .site-header .header-menu-toggle{display:flex!important;position:absolute;inset:50% 3vw auto auto;transform:translateY(-50%);color:white;background:none;border:0;align-items:center;justify-content:center;width:44px;height:44px;pointer-events:auto}
+body.smc-theme .header-menu-toggle svg{width:30px;stroke:currentColor;stroke-width:2}
+body.smc-theme .site-header .portfolio-nav{display:none!important}
+body.smc-theme.header-menu-open .site-header .portfolio-nav{position:absolute!important;inset:100% 0 auto!important;transform:none!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:12px;padding:20px 4vw 36px;width:100%;max-width:none;height:auto;background:#111;border-radius:0;opacity:1;pointer-events:auto}
+body.smc-theme .site-header .portfolio-nav::before{display:none!important}
+body.smc-theme.header-menu-open .site-header .portfolio-nav :is(a,.header-contact-button){display:flex!important;opacity:1!important;color:#fff!important;max-width:none;visibility:visible;font-size:24px;min-height:40px;align-items:center;pointer-events:auto;background:none;transform:none}
+body.smc-theme #hero .hero-copy .hero-cell,body.smc-theme #hero .hero-copy .hero-cell span{filter:none!important;text-shadow:none!important;opacity:1!important}
+body.smc-theme #hero .hero-copy .hero-cell span{opacity:revert!important;animation:smc-in .7s backwards!important}
+body.smc-theme #hero .hero-copy .hero-cell:nth-child(n+4) span{animation-delay:.32s!important}
+body.smc-theme #hero .hero-copy .hero-cell:nth-child(n+7) span{animation-delay:.64s!important}
+body.smc-theme #hero .scroll-indicator{position:absolute!important;inset:auto auto 5% 50%!important;display:flex!important;opacity:1!important;transform:translateX(-50%)!important}
+body.smc-theme #hero .scroll-indicator svg{stroke:white!important;display:block;width:32px;height:32px}
+body.smc-theme :is(#profile,#experience,#campaign,#skills){background:white!important;color:#111;scroll-margin-top:72px}
+body.smc-theme #profile#profile .swot-item dt b{font-size:40px!important}
+@media(max-width:760px){body.smc-theme .site-header{height:60px}}
+body.smc-theme .site-header{display:block!important;z-index:1001!important}
+body.smc-theme .site-header .header-menu-toggle{visibility:visible!important;opacity:1!important;pointer-events:auto!important;inset:50% 3vw auto auto!important;transform:translateY(-50%)!important}
+body.smc-theme .header-menu-toggle svg{height:30px;fill:none}
+body.smc-theme #hero .hero-copy .hero-cell span{transform:none!important;opacity:1;animation-name:smc-reveal!important}
+@keyframes smc-reveal{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+body.smc-theme #hero .hero-copy .hero-cell{transform:none!important}
+body.smc-theme .scroll-progress-bar{z-index:1002!important}
+body.smc-theme .site-header{transition:transform .25s ease}
+body.smc-theme.smc-scrolling:not(.header-menu-open) .site-header:not(:focus-within){transform:translateY(-105%)}
+body.smc-theme #hero .hero-copy .hero-cell span{animation-fill-mode:both!important}
+body.smc-theme #hero .hero-copy .hero-cell.hero-accent{border-color:#1113!important}

@@ -6,7 +6,7 @@
   select.id = input.id;
   select.setAttribute('aria-label', '포트폴리오 버전 선택');
   select.style.cssText = 'width:100%;padding:12px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px';
-  const themes = {normal:'노멀',goldenax:'골드넥스',ilgram:'일그램',bat:'BAT',innored:'이노레드',monq:'몽규'};
+  const themes = {normal:'노멀',goldenax:'골드넥스',ilgram:'일그램',bat:'BAT',innored:'이노레드',monq:'몽규',smc:'더에스엠씨'};
   for (const release of ['v1', 'v2']) {
     for (const [theme, label] of Object.entries(themes)) {
       const option = document.createElement('option');
@@ -41,4 +41,18 @@
     url.hash = '';
     location.assign(url.href);
   }, true);
+})();
+
+(() => {
+  let last = scrollY;
+  window.addEventListener('scroll', () => {
+    if (document.body.dataset.portfolioVersion === 'smc' && Math.abs(scrollY - last) > 3) {
+      document.body.classList.toggle('smc-scrolling', scrollY > 72 && scrollY > last);
+      last = scrollY;
+    }
+  }, {passive:true});
+  window.addEventListener('portfolio-version-change', () => {
+    document.body.classList.remove('smc-scrolling');
+    last = scrollY;
+  });
 })();
